@@ -16,9 +16,10 @@ public class Client {
     public  String getId(){
         return  this.id;
     }
-    @Override
+
     public String toString(){
         return this.name;
     }
+
 
 }

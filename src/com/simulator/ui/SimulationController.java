@@ -16,82 +16,25 @@ import javafx.scene.shape.Circle;
 import javafx.util.Duration;
 
 public class SimulationController {
+    @FXML TextField ClientBox;
+    @FXML ListView<Client> ClientList;
+    @FXML ComboBox<Client> clientChoiceBox;
 
-    private final ObservableList<Client> clients = FXCollections.observableArrayList();
-
-    @FXML
-    public ListView<Client> ClientList;
-    @FXML
-    private ListView<Request> LogList;
-    @FXML
-    private TextField ClientBox;
-    @FXML
-    private Button AddButton;
-    @FXML
-    public ComboBox<Client> clientChoiceBox;
-
-
-
-    private Node createTopPlaceholder(String text) {
-        Label label = new Label(text);
-        label.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 14;");
-
-        VBox wrapper = new VBox(label);
-        wrapper.setAlignment(Pos.TOP_CENTER);
-        wrapper.setPadding(new Insets(10));
-
-        return wrapper;
-    }
+    ObservableList<Client> clients = FXCollections.observableArrayList();
 
     @FXML
-    private Circle Blinking;
-    private FadeTransition blinkingAnimation;
-
-
-    @FXML
-    public void initialize() {
-
-        System.out.println("Controller Connected");
-
-        ClientList.setPlaceholder(createTopPlaceholder("No client yet!"));
-        LogList.setPlaceholder(createTopPlaceholder("No log"));
-
-        blinkingAnimation = new FadeTransition(Duration.millis(600),Blinking);
-        blinkingAnimation.setFromValue(1.0);
-        blinkingAnimation.setToValue(0.2);
-        blinkingAnimation.setCycleCount(Animation.INDEFINITE);
-        blinkingAnimation.setAutoReverse(true);
-
-        blinkingAnimation.play();
-
-        ClientList.setItems(clients);
-
-        clientChoiceBox.setItems(clients);
-
-        clientChoiceBox.getSelectionModel()
-                .selectedItemProperty()
-                .addListener((obs, oldClient, newClient) -> {
-
-                    if (newClient != null) {
-                        System.out.println("Selected ID: " + newClient.getId());
-                    }
-
-                });
-        ClientList.getSelectionModel()
-                .selectedItemProperty()
-                .addListener((obs,oldClient,newClient) -> {
-                    clientChoiceBox.getSelectionModel().select(newClient);
-                });
-    }
-
-    @FXML
-    private void onAddButtonClicked(){
-        String name = ClientBox.getText();
-        if(name.isEmpty()) return;
-
+    private void onClickAddBtn(){
+        String name =  ClientBox.getText();
         Client client = new Client(name);
         clients.add(client);
-        ClientBox.clear();
-        System.out.println(name);
     }
+
+    @FXML
+    public void initialize(){
+            ClientList.setItems(clients);
+            clientChoiceBox.setItems(clients);
+
+    }
+
+
 }
